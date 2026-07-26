@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Shanmukha Poluru — DevOps &amp; Platform Engineer</title>
+<meta name="description" content="Shanmukha Poluru — DevOps / Platform Engineer specializing in Kubernetes, multi-cloud platforms, GitOps, and cloud-native infrastructure." />
+<style>
+  :root{
+    --bg:#0A0F14;
+    --bg-alt:#111820;
+    --ink:#EAF2F1;
+    --ink-soft:#9FB0AE;
+    --ink-faint:#66766F;
+    --accent:#2DD4BF;
+    --accent-soft:#0F2E2B;
+    --border:#1E2A28;
+    --card:#0F1620;
+  }
+  :root[data-theme="dark"]{
+    --bg:#0A0F14; --bg-alt:#111820; --ink:#EAF2F1; --ink-soft:#9FB0AE; --ink-faint:#66766F;
+    --accent:#2DD4BF; --accent-soft:#0F2E2B; --border:#1E2A28; --card:#0F1620;
+  }
+  :root[data-theme="light"]{
+    --bg:#FAFBFB; --bg-alt:#F1F5F4; --ink:#0F1720; --ink-soft:#4B5D5A; --ink-faint:#8B9C98;
+    --accent:#0F9488; --accent-soft:#E6FBF7; --border:#DCE6E4; --card:#FFFFFF;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-weight:700;
+    letter-spacing:-0.02em;
+    text-wrap:balance;
+    margin:0;
+  }
+  .mono{
+    font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;
+    font-variant-numeric:tabular-nums;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--accent);color:#04201C;}
+
+  /* ---- Top nav ---- */
+  .topnav{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .topnav-inner{
+    max-width:1180px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0.9rem 2rem;
+  }
+  .brand{font-weight:700;font-size:0.95rem;text-decoration:none;letter-spacing:-0.01em;}
+  .navlinks{display:flex;gap:1.5rem;list-style:none;margin:0;padding:0;}
+  .navlinks a{
+    text-decoration:none;font-size:0.85rem;color:var(--ink-soft);
+    padding:0.3rem 0;border-bottom:2px solid transparent;
+    transition:color .15s ease, border-color .15s ease;
+    white-space:nowrap;
+  }
+  .navlinks a:hover,.navlinks a.active{color:var(--ink);border-color:var(--accent);}
+  .nav-actions{display:flex;align-items:center;gap:0.8rem;}
+  .interest-badge{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:34px;height:34px;flex:none;
+    border:1px solid var(--border);background:var(--bg-alt);color:var(--accent);
+  }
+  .interest-badge svg{width:18px;height:18px;}
+  .menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--ink);padding:0.4rem 0.6rem;font-size:0.9rem;cursor:pointer;}
+  .theme-toggle{
+    background:none;border:1px solid var(--border);color:var(--ink-soft);
+    font-size:0.72rem;letter-spacing:0.03em;padding:0.4rem 0.7rem;cursor:pointer;
+    font-family:inherit;
+  }
+  .theme-toggle:hover{border-color:var(--accent);color:var(--ink);}
+
+  /* ---- Shell ---- */
+  .wrap{max-width:1180px;margin:0 auto;padding:0 2rem;}
+
+  /* ---- Hero ---- */
+  .hero{
+    display:flex;align-items:center;gap:2.2rem;
+    padding:3.4rem 0 2.4rem;
+    position:relative;
+  }
+  .hero > *{position:relative;z-index:1;}
+  .hero-photo{
+    height:190px;width:auto;border-radius:12px;
+    flex:none;
+    border:1px solid var(--border);
+    background:var(--bg-alt);
+  }
+  .hero-badges{
+    margin-left:auto;flex:none;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:0.55rem;
+    width:min(280px,100%);
+  }
+  .hero-badge{
+    display:flex;flex-direction:column;align-items:center;gap:0.3rem;
+    text-align:center;text-decoration:none;color:var(--ink-soft);
+    background:var(--card);border:1px solid var(--border);
+    padding:0.7rem 0.4rem;
+    transition:border-color .15s ease, color .15s ease, transform .15s ease;
+  }
+  .hero-badge:hover{border-color:var(--accent);color:var(--ink);transform:translateY(-2px);}
+  .hero-badge img{width:52px;height:52px;object-fit:contain;flex:none;}
+  .hero-badge .badge-code{font-size:0.62rem;color:var(--ink-faint);font-weight:600;letter-spacing:0.01em;}
+  @media (max-width:980px){ .hero-badges{display:none;} }
+  .stack-strip{display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.9rem;}
+  .stack-strip span{
+    font-size:0.7rem;font-weight:600;letter-spacing:0.01em;
+    color:var(--ink-soft);background:var(--bg-alt);
+    border:1px solid var(--border);padding:0.28rem 0.6rem;
+  }
+  .hero h1{font-size:2.1rem;margin-bottom:0.35rem;}
+  .hero .role{color:var(--accent);font-weight:600;font-size:1.02rem;margin-bottom:0.4rem;}
+  .hero .loc{color:var(--ink-faint);font-size:0.88rem;margin-bottom:1rem;}
+  .hero-links{display:flex;flex-wrap:wrap;gap:0.6rem;}
+  .hero-links a{
+    text-decoration:none;font-size:0.82rem;color:var(--ink-soft);
+    border:1px solid var(--border);padding:0.4rem 0.8rem;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .hero-links a:hover{border-color:var(--accent);color:var(--accent);}
+
+  @media (max-width:640px){
+    .hero{flex-direction:column;align-items:flex-start;text-align:left;gap:1.2rem;padding-top:2.6rem;}
+    .hero-photo{height:140px;}
+  }
+
+  /* ---- Sections ---- */
+  section{padding:2.2rem 0;scroll-margin-top:4.2rem;}
+  section + section{border-top:1px solid var(--border);}
+  section.intro{padding-top:0.6rem;}
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:0.09em;font-size:0.72rem;
+    color:var(--accent);font-weight:700;margin-bottom:0.5rem;
+  }
+  h2.section-title{font-size:1.35rem;margin-bottom:1.1rem;}
+  .lede{color:var(--ink-soft);max-width:82ch;margin:0 0 1.1rem;}
+  .intro .lede{max-width:none;}
+
+  /* ---- Elsewhere link cards ---- */
+  .elsewhere{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;
+    margin-top:0.4rem;
+  }
+  .elsewhere-card{
+    display:block;background:var(--card);border:1px solid var(--border);
+    padding:1.2rem 1.3rem;text-decoration:none;color:inherit;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .elsewhere-card:hover{border-color:var(--accent);transform:translateY(-2px);}
+  .elsewhere-card .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem;}
+  .elsewhere-card .row svg{width:20px;height:20px;color:var(--ink);flex:none;}
+  .elsewhere-card .arrow{color:var(--ink-faint);font-size:0.85rem;transition:transform .15s ease, color .15s ease;}
+  .elsewhere-card:hover .arrow{color:var(--accent);transform:translateX(2px);}
+  .elsewhere-card h4{margin:0 0 0.3rem;font-size:0.98rem;font-weight:700;}
+  .elsewhere-card p{margin:0;font-size:0.82rem;color:var(--ink-soft);}
+
+  /* ---- Highlight cards ---- */
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.4rem;}
+  .card{
+    background:var(--card);border:1px solid var(--border);
+    padding:1.3rem 1.4rem;
+  }
+  .card h3{font-size:1rem;margin-bottom:0.25rem;}
+  .card .org{font-size:0.78rem;color:var(--accent);font-weight:600;margin-bottom:0.6rem;}
+  .card p{margin:0 0 0.8rem;color:var(--ink-soft);font-size:0.9rem;}
+  .tags{display:flex;flex-wrap:wrap;gap:0.4rem;}
+  .tag{
+    font-size:0.68rem;padding:0.25rem 0.55rem;
+    background:var(--accent-soft);color:var(--accent);
+    border-radius:3px;font-weight:600;
+  }
+  .tag.plain{background:var(--bg-alt);color:var(--ink-soft);font-weight:500;}
+  @media (max-width:640px){ .cards{grid-template-columns:1fr;} }
+
+  /* ---- Experience ---- */
+  .job{padding:1.6rem 0;}
+  .job + .job{border-top:1px solid var(--border);}
+  .job-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.3rem 1rem;}
+  .job-head h3{font-size:1.08rem;}
+  .job-dates{font-size:0.78rem;color:var(--ink-faint);white-space:nowrap;}
+  .job-org{font-size:0.86rem;color:var(--accent);font-weight:600;margin:0.2rem 0 0.7rem;}
+  .job-stack{font-size:0.78rem;color:var(--ink-faint);margin:0 0 0.7rem;}
+  .job ul{margin:0;padding-left:1.1rem;}
+  .job li{margin-bottom:0.5rem;color:var(--ink-soft);font-size:0.91rem;}
+  .job li strong{color:var(--ink);font-weight:600;}
+
+  /* ---- Skills ---- */
+  .accounts{display:flex;flex-direction:column;gap:1.2rem;margin-top:0.4rem;}
+  .account{display:flex;gap:1.2rem;align-items:baseline;flex-wrap:wrap;}
+  .account h4{
+    flex:none;width:190px;font-size:0.78rem;color:var(--ink-faint);
+    font-weight:600;margin:0;
+  }
+  .account .tags{flex:1;}
+  @media (max-width:640px){
+    .account{flex-direction:column;gap:0.5rem;}
+    .account h4{width:auto;}
+  }
+
+  /* ---- Certifications ---- */
+  .cert-list{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:0.4rem;}
+  .cert-chip{
+    display:flex;align-items:center;gap:0.5rem;
+    background:var(--card);border:1px solid var(--border);
+    padding:0.55rem 0.9rem;font-size:0.85rem;color:var(--ink-soft);
+    text-decoration:none;transition:border-color .15s ease, color .15s ease;
+  }
+  .cert-chip svg{width:15px;height:15px;color:var(--accent);flex:none;}
+  a.cert-chip:hover{border-color:var(--accent);color:var(--ink);}
+  .cert-chip .cert-arrow{color:var(--ink-faint);font-size:0.8rem;margin-left:0.15rem;}
+  a.cert-chip:hover .cert-arrow{color:var(--accent);}
+
+  /* ---- Education ---- */
+  .edu-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.3rem 1rem;padding:1rem 0;}
+  .edu-row + .edu-row{border-top:1px solid var(--border);}
+  .edu-row h3{font-size:1.02rem;}
+  .edu-row .org{font-size:0.86rem;color:var(--accent);font-weight:600;margin-top:0.2rem;}
+
+  /* ---- Contact ---- */
+  .contact-cta{display:flex;flex-wrap:wrap;gap:0.7rem;margin-top:1.2rem;}
+  .contact-cta a{
+    text-decoration:none;background:var(--ink);color:var(--bg);
+    padding:0.65rem 1.1rem;font-size:0.85rem;font-weight:600;
+    transition:opacity .15s ease;
+  }
+  .contact-cta a:hover{opacity:0.82;}
+
+  footer{padding:2rem 1.5rem 2.6rem;text-align:center;font-size:0.76rem;color:var(--ink-faint);}
+
+  .reveal{opacity:0;transform:translateY(8px);transition:opacity .45s ease, transform .45s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;transition:none;} }
+
+  /* ---- Mobile nav drawer ---- */
+  @media (max-width:760px){
+    .navlinks{
+      position:fixed;inset:52px 0 0 0;background:var(--bg);
+      flex-direction:column;gap:0;padding:1rem 1.5rem;
+      transform:translateY(-8px);opacity:0;pointer-events:none;
+      transition:opacity .18s ease, transform .18s ease;
+      border-top:1px solid var(--border);
+      overflow-y:auto;
+    }
+    .navlinks.open{opacity:1;transform:translateY(0);pointer-events:auto;}
+    .navlinks a{padding:0.9rem 0;border-bottom:1px solid var(--border);width:100%;}
+    .menu-btn{display:inline-block;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a href="#top" class="brand">Shanmukha Poluru</a>
+    <ul class="navlinks" id="navlinks">
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span class="interest-badge" title="DevOps &amp; Cloud Infrastructure" aria-label="DevOps &amp; Cloud Infrastructure">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2 2 7l10 5 10-5-10-5Z"/>
+          <path d="M2 17l10 5 10-5"/>
+          <path d="M2 12l10 5 10-5"/>
+        </svg>
+      </span>
+      <button class="theme-toggle" id="theme-toggle" type="button">Theme</button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Toggle navigation">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div id="top"></div>
+<main class="wrap">
+
+  <section class="hero" id="profile" style="border-top:none;">
+    <img class="hero-photo" src="assets/profile.jpg" alt="Portrait of Shanmukha Poluru" />
+    <div>
+      <h1>Shanmukha Poluru</h1>
+      <p class="role">DevOps Engineer · Platform Engineer · Cloud Infrastructure</p>
+      <p class="loc">Edison, NJ &middot; Open to Relocate</p>
+      <div class="hero-links">
+        <a href="mailto:polurushanmukha2@gmail.com" title="polurushanmukha2@gmail.com">Email</a>
+        <a href="tel:+16176026950" title="+1 (617) 602-6950">+1 (617) 602-6950</a>
+        <a href="https://linkedin.com/in/shanmukha-poluru" target="_blank" rel="noopener" title="linkedin.com/in/shanmukha-poluru">LinkedIn</a>
+      </div>
+      <div class="stack-strip">
+        <span>Kubernetes</span><span>AWS</span><span>Azure</span><span>Terraform</span><span>ArgoCD</span><span>Python</span><span>Java</span>
+      </div>
+    </div>
+    <div class="hero-badges">
+      <a class="hero-badge" href="https://www.credly.com/badges/45bdbfaa-1222-4aeb-96f1-dcdcb8bacfc5/public_url" target="_blank" rel="noopener" title="AWS Certified Solutions Architect – Associate">
+        <img src="assets/badges/aws-saa.png" alt="AWS Certified Solutions Architect – Associate badge" loading="lazy" />
+        <span class="badge-code">SAA</span>
+      </a>
+      <a class="hero-badge" href="https://www.credly.com/badges/32dc9a47-e489-451b-b09e-bcc2cac1fa38/public_url" target="_blank" rel="noopener" title="AWS Certified Cloud Practitioner">
+        <img src="assets/badges/aws-ccp.png" alt="AWS Certified Cloud Practitioner badge" loading="lazy" />
+        <span class="badge-code">CCP</span>
+      </a>
+      <a class="hero-badge" href="https://www.credly.com/badges/811407ac-127e-4413-9d3f-8ba2b5c3b391/public_url" target="_blank" rel="noopener" title="HashiCorp Certified: Terraform Associate">
+        <img src="assets/badges/terraform-associate.png" alt="HashiCorp Certified Terraform Associate badge" loading="lazy" />
+        <span class="badge-code">Terraform</span>
+      </a>
+      <a class="hero-badge" href="https://learn.microsoft.com/api/credentials/share/en-us/ShanmukhaPoluru-8229/6905576BE6524CCC?sharingId=DA2BD1BF13505181" target="_blank" rel="noopener" title="Microsoft Certified: DevOps Engineer Expert">
+        <img src="assets/badges/azure-devops-expert.svg" alt="Microsoft Certified DevOps Engineer Expert badge" loading="lazy" />
+        <span class="badge-code">AZ-400</span>
+      </a>
+      <a class="hero-badge" href="https://learn.microsoft.com/api/credentials/share/en-us/ShanmukhaPoluru-8229/E200DDBDB6B35B09?sharingId=DA2BD1BF13505181" target="_blank" rel="noopener" title="Microsoft Certified: Azure Administrator Associate">
+        <img src="assets/badges/azure-administrator-associate.svg" alt="Microsoft Certified Azure Administrator Associate badge" loading="lazy" />
+        <span class="badge-code">AZ-104</span>
+      </a>
+      <a class="hero-badge" href="https://google.accredible.com/cdc381d1-1544-42f8-90b7-8a94e08efe34#gs.4mk0i6" target="_blank" rel="noopener" title="Google Cloud Professional Cloud Architect">
+        <img src="assets/badges/gcp-pca.png" alt="Google Cloud Professional Cloud Architect badge" loading="lazy" />
+        <span class="badge-code">GCP PCA</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="intro">
+    <p class="lede">DevOps / Infrastructure Engineer with 4+ years of hands-on experience automating and scaling multi-cloud Kubernetes platforms (AWS EKS, Azure AKS) across 1,200+ clusters. I bring strong, practical skills in CI/CD, GitOps, Infrastructure as Code, and cloud-native observability, with a track record of cutting operational overhead and cloud spend through automation — including <strong style="color:var(--ink);">$300K+</strong> in compute cost reduction and <strong style="color:var(--ink);">$340K+</strong> in reclaimed cloud spend. I help teams reduce manual toil, harden security and compliance posture, and keep infrastructure reliable at scale. Looking for a DevOps Engineer, Infrastructure Engineer, or SRE role where I can bring this same hands-on automation mindset to a team's platform and reliability challenges.</p>
+    <div class="elsewhere reveal">
+      <a class="elsewhere-card" href="https://github.com/polurushanmukha2" target="_blank" rel="noopener">
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.93.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.87-1.36-3.87-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.59.24 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.43-2.7 5.4-5.27 5.69.41.36.78 1.06.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .3.2.66.79.55A10.51 10.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span class="arrow">↗</span>
+        </div>
+        <h4>GitHub</h4>
+        <p>Code, infra projects &amp; more</p>
+      </a>
+      <a class="elsewhere-card" href="https://linkedin.com/in/shanmukha-poluru" target="_blank" rel="noopener">
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+          <span class="arrow">↗</span>
+        </div>
+        <h4>LinkedIn</h4>
+        <p>Connect with me</p>
+      </a>
+      <a class="elsewhere-card" href="#certifications">
+        <div class="row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg>
+          <span class="arrow">↗</span>
+        </div>
+        <h4>Certifications</h4>
+        <p>6 active cloud &amp; DevOps certs</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="highlights">
+    <p class="eyebrow">Portfolio</p>
+    <h2 class="section-title">Highlights</h2>
+    <p class="lede">Selected initiatives spanning multi-cloud Kubernetes platforms, GitOps automation, and FinOps cost recovery.</p>
+    <div class="cards">
+      <article class="card reveal">
+        <h3>Self-Service Multi-Cloud Kubernetes Platform</h3>
+        <p class="org">Johnson &amp; Johnson</p>
+        <p>Contributed to 6 interconnected microservices exposing 70+ REST endpoints, automating provisioning and operations across <strong style="color:var(--ink);">1,200+</strong> EKS/AKS clusters in 9+ regions — letting the platform scale without added headcount.</p>
+        <div class="tags">
+          <span class="tag">Kubernetes</span><span class="tag">AWS EKS</span><span class="tag">Azure AKS</span><span class="tag">Python/Flask</span><span class="tag">Java/Spring Boot</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <h3>Single-API-Call EKS Account Enablement</h3>
+        <p class="org">Johnson &amp; Johnson</p>
+        <p>Engineered an idempotent API that provisions VPC CIDRs, subnets, NAT gateways, IAM roles with OIDC trust, and quota increases — cutting enablement time from ~1 hour to a single call.</p>
+        <div class="tags">
+          <span class="tag">Terraform</span><span class="tag">AWS</span><span class="tag">IAM</span><span class="tag">OIDC</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <h3>GitOps at Scale with ArgoCD</h3>
+        <p class="org">Johnson &amp; Johnson</p>
+        <p>Architected an App-of-Apps + ApplicationSet pattern that auto-deploys 14 cluster add-ons with self-healing drift correction, eliminating manual add-on maintenance fleet-wide.</p>
+        <div class="tags">
+          <span class="tag">ArgoCD</span><span class="tag">GitOps</span><span class="tag">Kubernetes</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <h3>FinOps Cost Reclamation</h3>
+        <p class="org">Johnson &amp; Johnson</p>
+        <p>Built automation to detect and clean up ~150 orphaned EC2 nodes, ~4,000 orphaned EBS snapshots, and 200+ orphaned load balancers — reclaiming an estimated <strong style="color:var(--ink);">$340K annually</strong>.</p>
+        <div class="tags">
+          <span class="tag">FinOps</span><span class="tag">AWS</span><span class="tag">Automation</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <h3>arm64 / Graviton Migration</h3>
+        <p class="org">Johnson &amp; Johnson</p>
+        <p>Led migration to arm64/Graviton instances across 850+ EKS clusters, cutting fleet-wide compute costs by roughly <strong style="color:var(--ink);">$300K</strong>.</p>
+        <div class="tags">
+          <span class="tag">AWS Graviton</span><span class="tag">Cost Optimization</span><span class="tag">Kubernetes</span>
+        </div>
+      </article>
+      <article class="card reveal">
+        <h3>Enterprise Cloud Migration</h3>
+        <p class="org">Cognizant</p>
+        <p>Led migration of 200+ workloads from on-premises to AWS using Migration Hub, DMS, CloudEndure, and Snowball, minimizing downtime and accelerating the cloud transition.</p>
+        <div class="tags">
+          <span class="tag">AWS Migration Hub</span><span class="tag">AWS DMS</span><span class="tag">CloudEndure</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <p class="eyebrow">Career</p>
+    <h2 class="section-title">Experience</h2>
+
+    <div class="job reveal">
+      <div class="job-head">
+        <h3>DevOps / Platform Engineer</h3>
+        <span class="job-dates mono">Feb 2024 – Present</span>
+      </div>
+      <p class="job-org">Johnson &amp; Johnson · Raritan, NJ</p>
+      <p class="job-stack">Python, Java, Kubernetes, Terraform, ArgoCD, Jenkins, Redis, AWS, Azure</p>
+      <ul>
+        <li>Contributed to building a self-service multi-cloud Kubernetes platform (AWS EKS + Azure AKS) that automated provisioning, configuration, and operations of 1,200+ EKS and AKS clusters across 6 AWS regions, 3 Azure regions, and Azure China Cloud, <strong>letting the platform scale without added headcount</strong>.</li>
+        <li>Developed 6 interconnected microservices (Python/Flask + Java/Spring Boot) exposing 70+ REST endpoints for self-service cluster provisioning, account enablement, RBAC, secret management, backup, DNS, node patching, and cluster lifecycle operations, <strong>cutting turnaround from multi-day to on-demand</strong>.</li>
+        <li>Built and maintained Jenkins multi-branch CI/CD pipelines with multi-arch Docker builds (amd64 + arm64), Helm chart publishing to Artifactory, Snyk and SonarQube scanning, and Renovate bot for automated dependency PR management, <strong>catching vulnerabilities pre-production</strong>.</li>
+        <li>Engineered single-API-call EKS account enablement — provisions VPC secondary CIDRs, dedicated subnets, NAT gateways, route tables, S3 endpoints, security groups, IAM roles with OIDC trust policies, and service quota increases, <strong>cutting enablement time from ~1 hour to one API call</strong>.</li>
+        <li>Built cluster provisioning service with dynamic Terraform code generation, Kubernetes Job orchestration, Redis (Redisson) distributed fair locking, and plan safety scanning that detects and blocks destructive cluster recreation before apply, <strong>protecting 400+ monthly cluster operations across a 1,200+ cluster fleet</strong> of business-critical applications from unplanned downtime and data loss.</li>
+        <li>Architected GitOps system using ArgoCD App-of-Apps pattern with ApplicationSet Git Directory Generator, automatically deploying 14 cluster add-ons (cert-manager, ExternalDNS, Velero, Gatekeeper, Cluster Autoscaler, Karpenter) with self-healing drift correction, <strong>eliminating configuration drift risk across the 1,200+ cluster fleet</strong> through automatic self-healing recovery within minutes of any accidental change.</li>
+        <li>Deployed OpenTelemetry (Prometheus + Grafana) as a standard addon, forwarding metrics and logs to a centralized dashboard with AD-based authentication across <strong>600+ onboarded clusters</strong>, replacing manual issue checking with automatic alerting and incident ticket creation on pod failures.</li>
+        <li>Developed 13 OPA Gatekeeper policies and 40+ validation rules with live cloud API queries enforcing image registry restrictions, privilege controls, and encryption requirements as <strong>non-negotiable gates with zero manual exceptions</strong>, closing off security gaps before they can reach production.</li>
+        <li>Led migration to arm64/Graviton instances across 850+ EKS clusters, cutting fleet-wide compute costs by <strong>~$300K</strong>.</li>
+        <li>Built FinOps automation to detect and clean up ~150 orphaned EC2 nodes, ~4,000 orphaned EBS snapshots, and 200+ orphaned load balancers left behind after cluster deletion, <strong>reclaiming an estimated $340K annually</strong> in avoided cloud spend.</li>
+      </ul>
+    </div>
+
+    <div class="job reveal">
+      <div class="job-head">
+        <h3>Cloud Engineer</h3>
+        <span class="job-dates mono">Aug 2019 – Dec 2021</span>
+      </div>
+      <p class="job-org">Cognizant · Hyderabad, India</p>
+      <p class="job-stack">AWS, Python, Java, Terraform, Jenkins, Ansible, ELK, Splunk</p>
+      <ul>
+        <li>Designed and developed Terraform modules for provisioning VPC, EC2, LB, Lambda, ASG, RDS, S3, EventBridge, and ECS, maintaining version control in HCP Terraform Private Registry, <strong>cutting setup time and config errors</strong>.</li>
+        <li>Led migration of applications from on-premises to AWS cloud using Migration Hub, Application Discovery Service, SMS, CloudEndure, Application Migration Service, AWS DMS, and Snowball, minimizing downtime across 200+ workloads, <strong>accelerating the cloud transition</strong>.</li>
+        <li>Built standardized Jenkins CI/CD declarative pipelines integrating GitHub, SonarQube, Nexus, Docker, and Kubernetes, with Ansible playbooks automating provisioning and deployments, <strong>shortening release cycles</strong>.</li>
+        <li>Integrated Trivy and Snyk security scanning into CI pipelines for automated vulnerability detection across container images and dependencies, <strong>catching issues pre-production</strong>.</li>
+        <li>Configured and maintained ELK stack, Splunk, Prometheus, and Grafana for centralized logging and monitoring, creating dashboards and real-time alerts, <strong>shortening incident resolution time</strong>.</li>
+        <li>Developed Ansible playbooks automating software installation, configuration management, and application deployments, <strong>freeing up engineering time</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="eyebrow">Toolbox</p>
+    <h2 class="section-title">Skills</h2>
+    <div class="accounts">
+      <div class="account reveal">
+        <h4>Languages</h4>
+        <div class="tags">
+          <span class="tag plain">Python</span><span class="tag plain">Java</span><span class="tag plain">Go</span><span class="tag plain">Bash/Shell</span><span class="tag plain">TypeScript</span><span class="tag plain">JavaScript</span><span class="tag plain">SQL</span>
+        </div>
+      </div>
+      <div class="account reveal">
+        <h4>Kubernetes &amp; Containers</h4>
+        <div class="tags">
+          <span class="tag plain">Kubernetes (EKS, AKS, kOps)</span><span class="tag plain">Docker</span><span class="tag plain">Helm</span><span class="tag plain">Karpenter</span><span class="tag plain">Cluster Autoscaler</span><span class="tag plain">ArgoCD</span><span class="tag plain">Argo Rollouts</span><span class="tag plain">cert-manager</span><span class="tag plain">ExternalDNS</span><span class="tag plain">Velero</span><span class="tag plain">Gatekeeper (OPA)</span><span class="tag plain">Renovate</span>
+        </div>
+      </div>
+      <div class="account reveal">
+        <h4>Cloud</h4>
+        <div class="tags">
+          <span class="tag plain">AWS EKS</span><span class="tag plain">EC2</span><span class="tag plain">S3</span><span class="tag plain">Lambda</span><span class="tag plain">RDS</span><span class="tag plain">SQS/SNS</span><span class="tag plain">VPC</span><span class="tag plain">IAM</span><span class="tag plain">Route53</span><span class="tag plain">CloudWatch</span><span class="tag plain">OIDC/IRSA</span><span class="tag plain">Azure AKS</span><span class="tag plain">UAMI</span><span class="tag plain">Managed Identity</span><span class="tag plain">Private Endpoints</span><span class="tag plain">Blob</span><span class="tag plain">Azure DNS</span>
+        </div>
+      </div>
+      <div class="account reveal">
+        <h4>CI/CD &amp; GitOps</h4>
+        <div class="tags">
+          <span class="tag plain">Jenkins (multi-branch)</span><span class="tag plain">GitHub Actions</span><span class="tag plain">GitLab CI</span><span class="tag plain">Bitbucket (webhooks)</span><span class="tag plain">ArgoCD App-of-Apps</span><span class="tag plain">ApplicationSet</span><span class="tag plain">Artifactory</span><span class="tag plain">Nexus</span><span class="tag plain">SonarQube</span><span class="tag plain">Snyk</span><span class="tag plain">Trivy</span><span class="tag plain">Renovate</span>
+        </div>
+      </div>
+      <div class="account reveal">
+        <h4>IaC &amp; Automation</h4>
+        <div class="tags">
+          <span class="tag plain">Terraform (HCP Registry)</span><span class="tag plain">Ansible</span><span class="tag plain">CloudFormation</span><span class="tag plain">AWS CDK</span><span class="tag plain">Pulumi</span><span class="tag plain">Flask</span><span class="tag plain">Spring Boot</span>
+        </div>
+      </div>
+      <div class="account reveal">
+        <h4>Observability &amp; Security</h4>
+        <div class="tags">
+          <span class="tag plain">OpenTelemetry</span><span class="tag plain">Prometheus</span><span class="tag plain">Grafana</span><span class="tag plain">Loki</span><span class="tag plain">ELK</span><span class="tag plain">Splunk</span><span class="tag plain">Datadog</span><span class="tag plain">Wiz</span><span class="tag plain">OPA/Gatekeeper</span><span class="tag plain">Vault</span><span class="tag plain">Okta/SSO</span><span class="tag plain">mTLS</span><span class="tag plain">OIDC Federation</span><span class="tag plain">VictoriaMetrics</span>
+        </div>
+      </div>
+      <div class="account reveal">
+        <h4>Databases &amp; Messaging</h4>
+        <div class="tags">
+          <span class="tag plain">PostgreSQL</span><span class="tag plain">MySQL</span><span class="tag plain">Redis (Redisson)</span><span class="tag plain">DynamoDB</span><span class="tag plain">ClickHouse</span><span class="tag plain">Kafka</span><span class="tag plain">RabbitMQ</span><span class="tag plain">SQS</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <p class="eyebrow">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="cert-list reveal">
+      <a class="cert-chip" href="https://www.credly.com/badges/45bdbfaa-1222-4aeb-96f1-dcdcb8bacfc5/public_url" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg>AWS Certified Solutions Architect – Associate<span class="cert-arrow">↗</span></a>
+      <a class="cert-chip" href="https://www.credly.com/badges/32dc9a47-e489-451b-b09e-bcc2cac1fa38/public_url" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg>AWS Certified Cloud Practitioner<span class="cert-arrow">↗</span></a>
+      <a class="cert-chip" href="https://www.credly.com/badges/811407ac-127e-4413-9d3f-8ba2b5c3b391/public_url" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg>HashiCorp Terraform Associate<span class="cert-arrow">↗</span></a>
+      <a class="cert-chip" href="https://learn.microsoft.com/api/credentials/share/en-us/ShanmukhaPoluru-8229/6905576BE6524CCC?sharingId=DA2BD1BF13505181" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg>Microsoft Azure DevOps Engineer Expert (AZ-400)<span class="cert-arrow">↗</span></a>
+      <a class="cert-chip" href="https://learn.microsoft.com/api/credentials/share/en-us/ShanmukhaPoluru-8229/E200DDBDB6B35B09?sharingId=DA2BD1BF13505181" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg>Microsoft Azure Administrator Associate (AZ-104)<span class="cert-arrow">↗</span></a>
+      <a class="cert-chip" href="https://google.accredible.com/cdc381d1-1544-42f8-90b7-8a94e08efe34#gs.4mk0i6" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg>Google Cloud Professional Cloud Architect<span class="cert-arrow">↗</span></a>
+    </div>
+  </section>
+
+  <section id="education">
+    <p class="eyebrow">Academics</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-row reveal">
+      <div>
+        <h3>M.S., Mathematics and Computer Science</h3>
+        <p class="org">University of Texas at Arlington</p>
+      </div>
+      <span class="job-dates mono">Jan 2022 – Dec 2023</span>
+    </div>
+    <div class="edu-row reveal">
+      <div>
+        <h3>B.Tech., Electronics &amp; Communication Engineering</h3>
+        <p class="org">GITAM University, India</p>
+      </div>
+      <span class="job-dates mono">Jun 2016 – Jun 2020</span>
+    </div>
+  </section>
+
+  <section id="contact" style="border-bottom:none;">
+    <p class="eyebrow">Get in touch</p>
+    <h2 class="section-title">Contact</h2>
+    <p class="lede">Open to relocation and remote DevOps / Platform / Cloud Infrastructure roles.</p>
+    <div class="contact-cta">
+      <a href="mailto:polurushanmukha2@gmail.com" title="polurushanmukha2@gmail.com">Email</a>
+      <a href="tel:+16176026950" title="+1 (617) 602-6950">Call</a>
+      <a href="https://linkedin.com/in/shanmukha-poluru" target="_blank" rel="noopener" title="linkedin.com/in/shanmukha-poluru">LinkedIn ↗</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>Shanmukha Poluru · Edison, NJ</footer>
+
+<script>
+(function(){
+  var toggle = document.getElementById('theme-toggle');
+  var root = document.documentElement;
+  toggle.addEventListener('click', function(){
+    var current = root.getAttribute('data-theme');
+    var effectiveDark = current ? current === 'dark' : true;
+    root.setAttribute('data-theme', effectiveDark ? 'light' : 'dark');
+  });
+
+  var menuBtn = document.getElementById('menu-btn');
+  var navlinks = document.getElementById('navlinks');
+  menuBtn.addEventListener('click', function(){ navlinks.classList.toggle('open'); });
+  navlinks.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ navlinks.classList.remove('open'); });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('#navlinks a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+
+  if('IntersectionObserver' in window){
+    var navObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var idx = sections.indexOf(entry.target);
+        if(idx === -1) return;
+        if(entry.isIntersecting){
+          links.forEach(function(l){ l.classList.remove('active'); });
+          links[idx].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    sections.forEach(function(s){ if(s) navObserver.observe(s); });
+
+    var revealObserver = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ revealObserver.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+
+</body>
+</html>
